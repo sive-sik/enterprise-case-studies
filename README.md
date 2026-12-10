@@ -7,3 +7,7 @@ SAP Neptune / SAPUI5 work-order workflows: rescheduling, duplicate prevention, r
 Power Apps and SharePoint: responsive screens, exception results, validation and error messaging; preparation for SAP RFC status checks. Production acceptance and integration resolution are not asserted.
 
 Client identities, original XML, endpoints, credentials and records are withheld. Independent demos will use fictional data.
+
+## Interactive demonstration
+
+[OpenUI5 maintenance demo — setup and scope](neptune-demo/README.md)
