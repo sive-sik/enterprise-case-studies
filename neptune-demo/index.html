@@ -1,9 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enterprise maintenance demo</title>
-<script id="sap-ui-bootstrap" src="https://ui5.sap.com/1.120.0/resources/sap-ui-core.js" data-sap-ui-theme="sap_horizon" data-sap-ui-libs="sap.m" data-sap-ui-async="true" onerror="document.getElementById('loading').textContent='UI5 framework failed to load. Check your internet connection or browser blocking settings.'"></script>
+
 <script>
-window.addEventListener("DOMContentLoaded",function(){
-if(!window.sap || !sap.ui){document.getElementById("loading").textContent="UI5 framework unavailable. Check browser network settings.";return;}
+function startDemo(){
 sap.ui.getCore().attachInit(function(){
 sap.ui.require(["sap/ui/model/json/JSONModel","sap/m/App","sap/m/Page","sap/m/VBox","sap/m/Select","sap/ui/core/Item","sap/m/Text","sap/m/Label","sap/m/DatePicker","sap/m/TextArea","sap/m/Button","sap/m/MessageToast"],function(JSONModel,App,Page,VBox,Select,Item,Text,Label,DatePicker,TextArea,Button,MessageToast){
 const model=new JSONModel({orders:[{id:"WO-1001",title:"Equipment inspection",status:"Open",date:"2027-01-15",notes:"Initial inspection requested."},{id:"WO-1002",title:"Preventive maintenance",status:"In progress",date:"2027-01-18",notes:"Parts check pending."}]});
@@ -17,5 +16,7 @@ const append=new Button({text:"Append note",press:function(){const value=entry.g
 const box=new VBox({items:[new Text({text:"Independent demo — fictional data, no SAP connection"}),new Label({text:"Work order",labelFor:select}),select,summary,new Label({text:"Scheduled date",labelFor:date}),date,save,new Label({text:"Maintenance history"}),notes,new Label({text:"New note",labelFor:entry}),entry,append]}).addStyleClass("sapUiMediumMargin");
 document.getElementById("loading").remove();
 new App({pages:[new Page({title:"Enterprise maintenance",content:[box]})]}).placeAt("content");refresh();
-},function(error){document.getElementById("loading").textContent="UI5 module loading failed: "+error.message;});});});
+},function(error){document.getElementById("loading").textContent="UI5 module loading failed: "+error.message;});});}
+window.addEventListener("DOMContentLoaded",function(){
+const urls=["https://ui5.sap.com/resources/sap-ui-core.js","https://sdk.openui5.org/resources/sap-ui-core.js"];function load(i){if(i>=urls.length){document.getElementById("loading").textContent="Both UI5 CDNs failed to load. Check network access or browser blocking.";return;}const s=document.createElement("script");s.id="sap-ui-bootstrap";s.src=urls[i];s.setAttribute("data-sap-ui-theme","sap_horizon");s.setAttribute("data-sap-ui-libs","sap.m");s.setAttribute("data-sap-ui-async","true");s.onload=function(){if(window.sap && sap.ui){startDemo();}else{s.remove();load(i+1);}};s.onerror=function(){s.remove();load(i+1);};document.head.appendChild(s);}load(0);});
 </script></head><body class="sapUiBody"><div id="loading" role="status" style="padding:24px;font:16px system-ui">Loading enterprise maintenance demo…</div><div id="content" style="height:100vh"></div></body></html>
