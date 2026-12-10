@@ -11,3 +11,7 @@ Client identities, original XML, endpoints, credentials and records are withheld
 ## Interactive demonstration
 
 [OpenUI5 maintenance demo — setup and scope](neptune-demo/README.md)
+
+[Power Platform supplier verification case study](power-platform/README.md)
+
+[Live maintenance demo](https://sive-sik.github.io/enterprise-case-studies/neptune-demo/) — rendering confirmed by user screenshot; workflow tests pending.
